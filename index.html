@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Wonosobo Delight Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    function App() {
+      const [time, setTime] = React.useState({ h: 2, m: 19, s: 45 });
+      const [stock, setStock] = React.useState(8);
+      const products = [
+        { id: 1, name: "Carica Velvet", price: 75000 },
+        { id: 2, name: "Keripik Jamur", price: 35000 }
+      ];
+
+      React.useEffect(() => {
+        const timer = setInterval(() => {
+          setTime(prev => ({
+            h: prev.h,
+            m: prev.m,
+            s: prev.s > 0 ? prev.s - 1 : 59
+          }));
+        }, 1000);
+        return () => clearInterval(timer);
+      }, []);
+
+      return (
+        <div className="min-h-screen bg-amber-50">
+          {/* Hero Section */}
+          <div className="relative h-screen flex items-end pb-20 bg-gradient-to-b from-black/60 to-transparent">
+            <video autoPlay loop muted className="absolute inset-0 w-full h-full object-cover z-0">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-green-mountains-1178.mp4" type="video/mp4" />
+            </video>
+            
+            <div className="container mx-auto px-4 relative z-10 text-white">
+              <h1 className="text-4xl md:text-6xl font-bold mb-6">
+                Warisan Rasa <span className="text-amber-400">Wonosobo</span>
+              </h1>
+              
+              <div className="flex gap-4 mb-8">
+                <div className="bg-white/20 p-4 rounded-xl backdrop-blur-sm">
+                  <div className="text-amber-300 font-bold">Carica Velvet</div>
+                  <div className="text-sm">#1 Best Seller</div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-4">
+                <div className="bg-amber-500 px-6 py-3 rounded-full flex items-center">
+                  <span className="mr-2">⏳ Diskon 15% berakhir:</span>
+                  <span className="font-mono">
+                    {`${time.h}:${time.m}:${time.s}`}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Product Grid */}
+          <div className="container mx-auto px-4 py-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {products.map(product => (
+                <div key={product.id} className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all">
+                  <div className="h-48 bg-gray-200 rounded-xl mb-4"></div>
+                  <h3 className="text-xl font-bold mb-2">{product.name}</h3>
+                  <div className="flex justify-between items-center">
+                    <span className="text-rose-800 font-bold">
+                      Rp {product.price.toLocaleString('id-ID')}
+                    </span>
+                    <button className="bg-amber-500 text-white px-4 py-2 rounded-lg hover:bg-amber-600">
+                      + Keranjang
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
